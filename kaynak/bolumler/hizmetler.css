@@ -1,0 +1,205 @@
+.yd-services {
+  --service-ink: #f5f2eb;
+  --service-signal: #ff8b3e;
+  position: relative;
+  inset: auto;
+  transform: none;
+  background: #080e14;
+  color: var(--service-ink);
+  padding: clamp(68px, 8vw, 145px) 0;
+  isolation: isolate;
+}
+.yd-services .yd-services__layout {
+  width: min(88%, 1520px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.52fr);
+  align-items: center;
+  gap: clamp(30px, 5.5vw, 98px);
+}
+.yd-services .yd-services__eyebrow {
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d5d7d8;
+  font: 600 12px/1.4 Barlow, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.yd-services .yd-services__eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--service-signal);
+}
+.yd-services #yd-services-title {
+  color: var(--service-ink);
+  margin: 0 0 clamp(24px, 3vw, 46px);
+  font: 600 clamp(56px, 5.8vw, 103px)/.96 Condensed, "Arial Narrow", sans-serif;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+  -webkit-text-stroke: 0;
+}
+.yd-services #yd-services-title span {
+  display: block;
+}
+.yd-services #yd-services-title span:last-child {
+  color: var(--service-signal);
+}
+.yd-services .yd-services__tabs {
+  border-top: 1px solid #3b4043;
+}
+.yd-services .yd-services__tabs [role="tab"] {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(15px, 1.6vw, 25px) 35px clamp(15px, 1.6vw, 25px) 27px;
+  color: #b8bec4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #31373d;
+  font: 500 clamp(21px, 1.68vw, 29px)/1.15 Barlow, sans-serif;
+  letter-spacing: -.033em;
+  transition: color .2s ease;
+  cursor: pointer;
+}
+.yd-services .yd-services__tabs [role="tab"]::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  border: 1px solid #7a8286;
+  transform: translateY(-50%);
+}
+.yd-services .yd-services__tabs [aria-selected="true"]::before {
+  border-color: var(--service-signal);
+  background: var(--service-signal);
+  box-shadow: 0 0 0 4px #ff8b3e16, 0 0 12px #ff8b3e66;
+}
+.yd-services .yd-services__tabs [role="tab"]::after {
+  content: "→";
+  color: var(--service-signal);
+  position: absolute;
+  right: 8px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: transform .2s, opacity .2s;
+}
+.yd-services .yd-services__tabs [role="tab"]:hover,
+.yd-services .yd-services__tabs [aria-selected="true"] {
+  color: var(--service-ink);
+}
+.yd-services .yd-services__tabs [aria-selected="true"]::after {
+  opacity: 1;
+  transform: none;
+}
+.yd-services .yd-services__tabs [role="tab"]:focus-visible,
+.yd-services .yd-services__caption a:focus-visible {
+  outline: 2px solid var(--service-signal);
+  outline-offset: 3px;
+}
+.yd-services .yd-services__panels { min-width: 0; }
+.yd-services .yd-services__panel[hidden] { display: none; }
+.yd-services .yd-services__picture {
+  position: relative;
+  aspect-ratio: 5/3;
+  overflow: hidden;
+  background: #101922;
+  border-radius: clamp(16px, 1.65vw, 28px);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+.yd-services .yd-services__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.yd-services .yd-services__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(18px, 3vw, 40px);
+  margin-top: 23px;
+  min-height: 3.8em;
+}
+.yd-services .yd-services__caption p {
+  color: #d3d7d9;
+  margin: 0;
+  max-width: 53ch;
+  font: 400 clamp(16px, 1.2vw, 21px)/1.5 Barlow, sans-serif;
+  letter-spacing: -.015em;
+}
+.yd-services .yd-services__caption a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 0 6px;
+  color: var(--service-ink);
+  white-space: nowrap;
+  border-bottom: 1px solid #676764;
+  font: 600 15px/1.3 Barlow, sans-serif;
+  text-decoration: none;
+}
+.yd-services .yd-services__caption a span {
+  color: var(--service-signal);
+  font-size: 1.2em;
+}
+.yd-services .yd-services__caption a:hover { border-color: var(--service-signal); }
+@media (max-width: 960px) {
+  .yd-services .yd-services__layout {
+    width: min(90%, 800px);
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.25fr);
+    gap: 27px;
+  }
+  .yd-services .yd-services__picture { aspect-ratio: 1.24; }
+  .yd-services .yd-services__caption { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 690px) {
+  .yd-services { padding-block: 64px; }
+  .yd-services .yd-services__layout { width: calc(100% - 40px); display: block; }
+  .yd-services .yd-services__eyebrow { margin-bottom: 16px; }
+  .yd-services #yd-services-title { font-size: clamp(55px, 13vw, 78px); margin-bottom: 25px; }
+  .yd-services .yd-services__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 15px;
+    border: 0;
+    margin-bottom: 23px;
+  }
+  .yd-services .yd-services__tabs [role="tab"] {
+    min-height: 49px;
+    padding: 13px 0 13px 17px;
+    font-size: clamp(16px, 4.2vw, 21px);
+  }
+  .yd-services .yd-services__tabs [role="tab"]::after { display: none; }
+  .yd-services .yd-services__picture { aspect-ratio: 1.6; }
+  .yd-services .yd-services__caption { margin-top: 17px; gap: 10px; min-height: 100px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yd-services.yd-services--enter #yd-services-title span {
+    animation: yd-service-heading .65s cubic-bezier(.2,.72,.25,1) both;
+  }
+  .yd-services.yd-services--enter #yd-services-title span:last-child { animation-delay: .09s; }
+  .yd-services .yd-services__panel[data-reveal] img {
+    animation: yd-service-image .45s ease-out both;
+  }
+  .yd-services .yd-services__panel[data-reveal] .yd-services__caption {
+    animation: yd-service-caption .35s ease-out both;
+  }
+}
+@keyframes yd-service-heading {
+  from { transform: translateY(.24em); clip-path: inset(0 0 96% 0); opacity: .1; }
+  to { transform: none; clip-path: inset(-.12em); opacity: 1; }
+}
+@keyframes yd-service-image {
+  from { opacity: .45; transform: scale(1.027); } to { opacity: 1; transform: scale(1); }
+}
+@keyframes yd-service-caption {
+  from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; }
+}
